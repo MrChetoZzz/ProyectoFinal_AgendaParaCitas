@@ -1,0 +1,45 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencias y compilaciones
+node_modules/
+dist/
+dist-ssr/
+build/
+
+# Archivos locales
+*.local
+
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Google Calendar
+Backend/Credentials/
+Backend/Credentials/*.json
+
+
+
+# .NET
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# Configuraciones de VS Code
+.vscode/

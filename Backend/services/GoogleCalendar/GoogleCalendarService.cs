@@ -1,0 +1,85 @@
+using System.Text;
+using Backend.models.dtos;
+using Backend.models.dtos.Citas;
+using Google.Apis.Auth.OAuth2;
+using Google.Apis.Calendar.v3;
+using Google.Apis.Calendar.v3.Data;
+using Google.Apis.Services;
+
+namespace Backend.services.GoogleCalendar
+{
+    public class GoogleCalendarService : IGoogleCalendarService
+    {
+        private readonly IConfiguration _configuration;
+
+        public GoogleCalendarService(
+            IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
+        public async Task<string?> CrearEvento(GoogleCalendarEventDto cita)
+        {
+            var credentialsJson = _configuration["GOOGLE_CREDENTIALS_JSON"];
+
+            using var stream = new MemoryStream(Encoding.UTF8.GetBytes(credentialsJson));
+
+            GoogleCredential credential = GoogleCredential.FromStream(stream)
+                .CreateScoped(CalendarService.Scope.Calendar);
+
+            var service =
+                new CalendarService(
+                    new BaseClientService.Initializer
+                    {
+                        HttpClientInitializer = credential,
+                        ApplicationName = "Agenda Psicologica"
+                    });
+
+            var fechaInicio =
+                cita.FechaCita.ToDateTime(
+                    cita.HoraInicio);
+
+            var fechaFin =
+                cita.FechaCita.ToDateTime(
+                    cita.HoraFin);
+
+            var evento = new Event
+            {
+                Summary =
+                    $"Cita Psicológica con {cita.PsicologaNombre}",
+
+                Description =
+                    $"Paciente: {cita.PacienteNombre}\n" +
+                    $"Motivo: {cita.MotivoConsulta}",
+
+                Start = new EventDateTime
+                {
+                    DateTimeDateTimeOffset =
+                        new DateTimeOffset(fechaInicio),
+
+                    TimeZone =
+                        "America/Monterrey"
+                },
+
+                End = new EventDateTime
+                {
+                    DateTimeDateTimeOffset =
+                        new DateTimeOffset(fechaFin),
+
+                    TimeZone =
+                        "America/Monterrey"
+                }
+            };
+
+            var request =
+                service.Events.Insert(
+                    evento,
+                    _configuration["GoogleCalendar:CalendarId"]);
+
+            var createdEvent =
+                await request.ExecuteAsync();
+
+            return createdEvent.HtmlLink;
+        }
+    }
+}
