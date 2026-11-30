@@ -36,12 +36,17 @@ namespace Backend.services.GoogleCalendar
                     });
 
             var fechaInicio =
-                cita.FechaCita.ToDateTime(
-                    cita.HoraInicio);
+                DateTime.SpecifyKind(
+                    cita.FechaCita.ToDateTime(
+                        cita.HoraInicio),
+                    DateTimeKind.Unspecified);
 
             var fechaFin =
-                cita.FechaCita.ToDateTime(
-                    cita.HoraFin);
+                DateTime.SpecifyKind(
+                    cita.FechaCita.ToDateTime(
+                        cita.HoraFin),
+                    DateTimeKind.Unspecified);
+
 
             var evento = new Event
             {
@@ -54,20 +59,14 @@ namespace Backend.services.GoogleCalendar
 
                 Start = new EventDateTime
                 {
-                    DateTimeDateTimeOffset =
-                        new DateTimeOffset(fechaInicio),
-
-                    TimeZone =
-                        "America/Monterrey"
+                    DateTime = fechaInicio,
+                    TimeZone = "America/Monterrey"
                 },
 
                 End = new EventDateTime
                 {
-                    DateTimeDateTimeOffset =
-                        new DateTimeOffset(fechaFin),
-
-                    TimeZone =
-                        "America/Monterrey"
+                    DateTime = fechaFin,
+                    TimeZone = "America/Monterrey"
                 }
             };
 
