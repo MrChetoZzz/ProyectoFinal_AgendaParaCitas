@@ -1,0 +1,58 @@
+name: CI - Verificación Backend y Frontend
+
+on:
+  push:
+    branches: [ develop, main ]
+  pull_request:
+    branches: [ develop, main ]
+
+jobs:
+  build-backend:
+    name: Compilar Backend (.NET 10)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restaurar dependencias y compilar API
+        run: |
+          PROJECT=$(find . -maxdepth 3 \( -name "*.sln" -o -name "*.csproj" \) | head -n 1)
+          if [ -z "$PROJECT" ]; then
+            echo "No se encontró proyecto .NET"
+            exit 1
+          fi
+          echo "Compilando: $PROJECT"
+          dotnet restore "$PROJECT"
+          dotnet build "$PROJECT" --configuration Release --no-restore
+
+  build-frontend:
+    name: Compilar Frontend (React + Vite)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar dependencias y generar build
+        run: |
+          PKG_FILE=$(find . -maxdepth 3 -name "package.json" -not -path "*/node_modules/*" | head -n 1)
+          if [ -z "$PKG_FILE" ]; then
+            echo "No se encontró package.json"
+            exit 1
+          fi
+          PKG_DIR=$(dirname "$PKG_FILE")
+          echo "Compilando frontend en: $PKG_DIR"
+          cd "$PKG_DIR"
+          npm install
+          npm run build
