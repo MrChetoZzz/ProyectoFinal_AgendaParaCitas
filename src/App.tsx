@@ -1,11 +1,11 @@
 import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
 import AppointmentProvider from './context/AppointmentProvider'
-import AuthProvider from './context/AuthProvider' // <-- NUEVO
+import AuthProvider from './context/AuthProvider'
 import AgendarPage from './components/AgendarPage'
 import ConsultasPage from './components/ConsultasPage'
-import LoginModal from './components/LoginModal' // <-- NUEVO
-import { AuthContext } from './context/AuthContext' // <-- NUEVO
-import { useContext } from 'react' // <-- NUEVO
+import LoginModal from './components/LoginModal'
+import { AuthContext } from './context/AuthContext'
+import { useContext } from 'react'
 
 function AppContent() {
   const { isAuthenticated, logout } = useContext(AuthContext)
@@ -18,19 +18,17 @@ function AppContent() {
           <h1 className="header-title">
             <span className="psi-symbol">&#936;</span> Consultorio Psicológico
           </h1>
-                  <nav>
+          <nav>
             <NavLink to="/" className={({ isActive }) => isActive ? 'activo' : ''} end>
               Agendar
             </NavLink>
             <NavLink to="/consultas" className={({ isActive }) => isActive ? 'activo' : ''}>
               Revisión
             </NavLink>
-            
-            {/* Si está autenticada, mostramos el botón de salir con el mismo estilo de enlace */}
             {isAuthenticated && (
-              <NavLink 
-                to="/" // Lo mandamos a agendar
-                onClick={logout} // Cerramos sesión
+              <NavLink
+                to="/"
+                onClick={logout}
                 className={({ isActive }) => isActive ? 'activo' : ''}
                 style={{ cursor: 'pointer' }}
               >
@@ -43,16 +41,13 @@ function AppContent() {
 
       <Routes>
         <Route path="/" element={<AgendarPage />} />
-        
-        {/* RUTA PROTEGIDA */}
-        <Route 
-          path="/consultas" 
-          element={isAuthenticated ? <ConsultasPage /> : <LoginModal />} 
+        <Route
+          path="/consultas"
+          element={isAuthenticated ? <ConsultasPage /> : <LoginModal />}
         />
       </Routes>
 
       <footer className="page-frame bottom-frame">
-         {/* ... Tu footer ... */}
       </footer>
     </BrowserRouter>
   )

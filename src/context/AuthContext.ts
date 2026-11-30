@@ -2,7 +2,7 @@ import { createContext } from "react";
 
 type AuthContextValue = {
     isAuthenticated: boolean;
-    login: (email: string, password: string) => Promise<boolean>; // <-- Ahora es Promise
+    login: (email: string, password: string) => Promise<boolean>;
     logout: () => void;
 }
 export const AuthContext = createContext<AuthContextValue>({

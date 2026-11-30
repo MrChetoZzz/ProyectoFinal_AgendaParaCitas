@@ -1,4 +1,3 @@
-// src/context/AppointmentProvider.tsx
 import { type ReactNode } from 'react'
 import { useAppointments } from '../hooks/useAppointments'
 import { AppointmentContext } from './AppointmentContext'

@@ -1,4 +1,3 @@
-// src/context/AppointmentContext.ts
 import { createContext } from "react";
 import type { AppointmentType } from "../types/AppointmentType";
 

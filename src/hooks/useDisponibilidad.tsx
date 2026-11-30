@@ -3,15 +3,15 @@ import { API_URL, PSICOLOGA_ID } from '../config'
 
 export type HorarioBase = {
   id: number
-  diaSemana: number // 0 = domingo ... 6 = sábado
-  horaInicio: string // "09:00:00"
+  diaSemana: number
+  horaInicio: string
   horaFin: string
   activo: boolean
 }
 
 export type Bloqueo = {
   id: number
-  fechaInicio: string // "2026-12-24T09:00:00"
+  fechaInicio: string
   fechaFin: string
   motivo: string | null
 }

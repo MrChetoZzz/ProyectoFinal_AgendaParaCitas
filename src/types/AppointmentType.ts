@@ -7,7 +7,7 @@ export type AppointmentType = {
     categoria: string;
     fecha_cita: string;
     hora_cita: string;
-    id_paciente?: number; // necesario para editar la cita
+    id_paciente?: number;
     estado?: string;
     notas?: string;
 }

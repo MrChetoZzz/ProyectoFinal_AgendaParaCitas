@@ -9,7 +9,6 @@ const AuthProvider = ({ children }: Props) => {
         return sessionStorage.getItem('psico_auth') === 'true'
     })
 
-    // La validación de la contraseña (BCrypt) se hace en el backend: POST /Login
     const login = async (email: string, password: string) => {
         try {
             const response = await fetch(`${API_URL}/Login`, {
@@ -18,7 +17,7 @@ const AuthProvider = ({ children }: Props) => {
                 body: JSON.stringify({ email, password }),
             })
 
-            if (!response.ok) return false // 401 u otro error
+            if (!response.ok) return false
 
             setIsAuthenticated(true)
             sessionStorage.setItem('psico_auth', 'true')
