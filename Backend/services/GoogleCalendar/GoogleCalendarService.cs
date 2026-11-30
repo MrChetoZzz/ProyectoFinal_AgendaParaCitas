@@ -39,13 +39,13 @@ namespace Backend.services.GoogleCalendar
                 DateTime.SpecifyKind(
                     cita.FechaCita.ToDateTime(
                         cita.HoraInicio),
-                    DateTimeKind.Unspecified);
+                    DateTimeKind.Local);
 
             var fechaFin =
                 DateTime.SpecifyKind(
                     cita.FechaCita.ToDateTime(
                         cita.HoraFin),
-                    DateTimeKind.Unspecified);
+                    DateTimeKind.Local);
 
 
             var evento = new Event
