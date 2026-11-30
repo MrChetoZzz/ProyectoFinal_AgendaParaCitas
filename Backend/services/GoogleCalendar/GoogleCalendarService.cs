@@ -59,13 +59,13 @@ namespace Backend.services.GoogleCalendar
 
                 Start = new EventDateTime
                 {
-                    DateTime = fechaInicio,
+                    DateTime = fechaInicio.AddHours(6),
                     TimeZone = "America/Monterrey"
                 },
 
                 End = new EventDateTime
                 {
-                    DateTime = fechaFin,
+                    DateTime = fechaFin.AddHours(6),
                     TimeZone = "America/Monterrey"
                 }
             };
