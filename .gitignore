@@ -40,6 +40,8 @@ obj/
 *.dll
 *.exe
 *.pdb
+**/bin/
+**/obj/
 
 # Configuraciones de VS Code
 .vscode/
